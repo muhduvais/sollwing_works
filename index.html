@@ -260,47 +260,74 @@
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 16px;
+        align-items: stretch; /* equal-height cards per row */
+        padding-bottom: 30px; /* room for the staggered column */
       }
+
       .hero-card {
+        --shift: 0px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
         background: var(--dark3);
         border: 1px solid rgba(255, 255, 255, 0.07);
         border-radius: 16px;
         padding: 24px;
+        transform: translateY(var(--shift));
         transition:
           transform 0.25s,
-          border-color 0.25s;
+          border-color 0.25s,
+          box-shadow 0.25s;
       }
+
+      /* right column sits lower; replaces the old margin-top hacks */
+      .hero-card:nth-child(even) {
+        --shift: 30px;
+      }
+
       .hero-card:hover {
-        transform: translateY(-4px);
+        transform: translateY(calc(var(--shift) - 4px));
         border-color: rgba(245, 197, 24, 0.3);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
       }
-      .hero-card:nth-child(2) {
-        margin-top: 30px;
-      }
-      .hero-card:nth-child(4) {
-        margin-top: -30px;
-      }
+
       .hero-card-icon {
         width: 44px;
         height: 44px;
+        flex-shrink: 0;
         border-radius: 12px;
         background: rgba(245, 197, 24, 0.12);
+        border: 1px solid rgba(245, 197, 24, 0.18);
         display: flex;
         align-items: center;
         justify-content: center;
         font-size: 1.3rem;
+        line-height: 1;
         margin-bottom: 14px;
       }
+
       .hero-card h3 {
         font-size: 0.95rem;
         font-weight: 700;
-        margin-bottom: 6px;
+        line-height: 1.3;
+        margin: 0 0 6px;
       }
+
       .hero-card p {
         font-size: 0.8rem;
         color: var(--muted);
         line-height: 1.5;
         margin: 0;
+      }
+
+      @media (max-width: 520px) {
+        .hero-right {
+          grid-template-columns: 1fr;
+          padding-bottom: 0;
+        }
+        .hero-card:nth-child(even) {
+          --shift: 0px;
+        }
       }
 
       /* ── MARQUEE ── */
@@ -1328,10 +1355,7 @@
     <!-- FOOTER -->
     <footer>
       <div class="footer-brand">
-        <img
-          src="./logos/ogWithTransparent.png"
-          alt="Sollwing logo"
-        />
+        <img src="./logos/ogWithTransparent.png" alt="Sollwing logo" />
         <span>SOLLWING</span>
       </div>
       <p>© 2025 Sollwing. All rights reserved.</p>
